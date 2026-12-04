@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Report Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, modern software; soft rounded surfaces, confident colour, never pastel.
+   IDEA: a reporting studio: raw exports go in on the left, a partner-ready dashboard comes out.
+   PICTURE: the partner dashboard: big value figure, channel mix, monthly stacked bars, top content.
+   COLOUR and TYPE: warm off-white ground, white cards; raspberry lead, cobalt, sun and jade for channels; Plus Jakarta Sans.
+   LAYOUT: sidebar of steps (Upload, Review, Campaigns, Dashboard, Settings); main panel; stacks under 860px. */
+:root{color-scheme:light;--bg:#f6f3f1;--card:#fff;--ink:#1c1b22;--mute:#6b6878;--line:#ebe6e3;--soft:#f9f6f4;--pri:#e23d6d;--pri2:#fde8ee;--social:#e23d6d;--edm:#3a5cf5;--display:#f29a0c;--asset:#13a37f;--ok:#13a37f;--warn:#d97706;--r:18px;--grad:linear-gradient(135deg,#e23d6d,#ff7a59);--sh:0 1px 2px rgba(28,27,34,.04),0 8px 24px rgba(28,27,34,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.4vw,38px);font-weight:800}h2{font-size:22px;font-weight:700}h3{font-size:16px;font-weight:700}
+.note{color:var(--mute);font-size:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none}
+button{min-height:44px;padding:9px 18px;border-radius:12px;border:0;background:var(--grad);color:#fff;cursor:pointer;font-weight:700;box-shadow:0 4px 12px rgba(226,61,109,.25)}
+button.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+button.tiny{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+:focus-visible{outline:3px solid var(--edm);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;font-weight:700;color:var(--mute);text-transform:none}td.r,th.r{text-align:right}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:4px 10px 18px}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pri),#ff7a59);display:grid;place-items:center;color:#fff;font-size:15px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);box-shadow:none;border-radius:12px;font-weight:600;padding:10px 12px;text-align:left}
+.nav:hover{background:#fff}.nav[aria-current=page]{background:#fff;box-shadow:var(--sh);color:var(--pri)}
+.nav .n{width:26px;height:26px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute);flex:none}
+.nav[aria-current=page] .n{background:var(--grad);color:#fff}
+.side .sh{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:14px 12px 4px}
+.addbtn{width:100%;margin:0 0 6px}
+.nav .v{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:600}
+.misslink{background:#fff3e0;color:#8a4b00;box-shadow:none;font-size:13px;min-height:36px;padding:6px 12px;border-radius:10px;width:100%;text-align:left}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(28,27,34,.42);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.panel{background:var(--bg);border-radius:24px;width:min(1060px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
+.phead{padding:18px 22px;background:#fff;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{background:none;box-shadow:none;color:var(--mute);border-radius:99px;min-height:38px;padding:6px 14px 6px 6px;display:flex;gap:8px;align-items:center;font-size:14.5px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px}
+.step[aria-current=step]{color:var(--ink)}.step[aria-current=step] i{background:var(--grad);color:#fff}
+.pbody{overflow:auto;padding:22px;display:grid;gap:18px;align-content:start}
+.pfoot{padding:14px 22px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.ov h1{font-size:26px}
+@media(max-width:600px){.pfoot{padding:10px 12px;flex-wrap:nowrap}.pfoot span{flex-wrap:nowrap}.pfoot button{min-height:42px;padding:8px 12px;font-size:14px}.pfoot .nx{display:none}.phead{padding:12px 14px}.step{font-size:13.5px;padding-right:8px}.pbody{padding:14px}.ov{padding:0}.panel{border-radius:0;max-height:100vh;height:100vh}}
+.nav .badge{margin-left:auto;background:var(--warn);color:#fff;font-size:12px;border-radius:99px;padding:1px 8px}
+.side .foot{margin-top:auto;font-size:12.5px;color:var(--mute);padding:10px}
+.main{padding:28px clamp(16px,3vw,40px) 60px;display:grid;gap:20px;align-content:start;max-width:1240px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;background:var(--bg);padding:10px 12px;gap:4px;box-shadow:0 1px 0 var(--line)}.brand,.side .foot,.side .sh{display:none}.addbtn,.misslink{width:auto;flex:none;margin:0}.nav{width:auto;flex:none;padding:8px 10px}.nav .lab{white-space:nowrap}}
+</style>
+<div class="app">
+<nav class="side" aria-label="Partners">
+  <div class="brand"><span class="logo">◆</span>Partner Report Studio</div>
+  <button class="addbtn" data-act="wiz">+ Add data</button>
+  <button class="misslink" data-act="wizReview" id="missLink" hidden></button>
+  <div class="sh">Partners</div>
+  <div id="partnerNav" style="display:contents"></div>
+  <div class="sh">Manage</div>
+  <button class="nav" data-go="settings"><span class="n">⚙</span><span class="lab">Settings</span></button>
+  <div class="foot" id="sideFoot"></div>
+</nav>
+<main class="main" id="main"></main>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle"></div>
+</div>
+
+<style>
+.hero{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.drop{border:2px dashed #e2d9d5;border-radius:var(--r);padding:28px;text-align:center;background:var(--soft);transition:border-color .2s}
+.drop.over{border-color:var(--pri);background:var(--pri2)}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.chopt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink);box-shadow:none;font-weight:600;text-align:left}
+.chopt[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.ds{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.kpi{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px}
+.kpi b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.kpi.big{background:var(--grad);color:#fff}.kpi.big .note{color:rgba(255,255,255,.85)}
+.seg{display:inline-flex;background:#fff;border-radius:14px;padding:4px;box-shadow:var(--sh);gap:2px;flex-wrap:wrap}
+.seg button{background:none;color:var(--mute);box-shadow:none;min-height:38px;padding:6px 14px;border-radius:10px;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(226,61,109,.25)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;border-radius:99px;min-height:38px;padding:6px 14px;font-size:14px}
+.pill[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.hb{display:grid;gap:12px;margin-top:12px}
+.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:5px}
+.hb .t{height:12px;border-radius:6px;background:var(--soft)}.hb .t i{display:block;height:100%;border-radius:6px}
+.fig{position:relative;height:260px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.post{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.post p{margin:2px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:#ffe7a8;border-radius:4px;padding:0 2px}
+.camp{border-top:4px solid var(--c)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.toolbar>div{flex:1 1 180px}
+.empty{text-align:center;padding:40px 20px;color:var(--mute)}
+.msg{font-size:14px;color:var(--ok);font-weight:600}
+</style>
+
+<script>
+{
+// ---------- constants ----------
+const CH={social:{name:'Social media',c:'var(--social)',hex:'#e23d6d',fields:[['date','Date',1],['pid','Post / item ID',0],['copy','Post copy / caption',1],['partner','Partner tag',1],['platform','Platform',0],['imp','Impressions',1],['eng','Engagements',1],['views','Video views',0],['url','Post link',0]]},
+ edm:{name:'eDM / email',c:'var(--edm)',hex:'#3a5cf5',fields:[['date','Send date',1],['pid','Post / item ID',0],['copy','Subject or content',1],['partner','Partner tag',1],['sends','Sends',0],['opens','Opens',1],['clicks','Clicks',1]]},
+ display:{name:'Website display',c:'var(--display)',hex:'#f29a0c',fields:[['date','Date',1],['pid','Post / item ID',0],['copy','Placement or creative',1],['partner','Partner tag',1],['imp','Impressions',1],['clicks','Clicks',1]]},
+ asset:{name:'Apparel & signage',c:'var(--asset)',hex:'#13a37f',fields:[['date','Match date',1],['pid','Post / item ID',0],['copy','Asset / match',1],['partner','Partner tag',1],['mv','Media value (£)',1],['imp','Exposure impressions',0]]}};
+const GUESS={pid:/^(post|item|message|content|ad|asset|tweet|media)?[\s_-]*id$/i,date:/date|time|sent|published/i,copy:/copy|caption|text|message|subject|content|creative|placement|asset|title/i,partner:/partner|sponsor|brand/i,platform:/platform|network|channel/i,imp:/impression|reach|exposure/i,eng:/engag|interaction/i,views:/view/i,url:/url|link|permalink/i,sends:/send|deliver|recipient/i,opens:/open/i,clicks:/click/i,mv:/media.?value|value|ave|£/i};
+const DEF_RATES={socialCPM:8,socialCPE:0.15,edmOpen:0.10,edmClick:1.00,displayCPM:6,displayCPC:0.80};
+const KEY='partnerReportStudio.v1';
+// ---------- state ----------
+let S=null,view='dash',ui={ch:'social',pending:null,partner:'',mode:'total',camp:'',sel:new Set(),rsel:new Set(),filterP:'',msg:'',rf:'untagged',q:'',lim:40,rmP:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/[£$€,\s%]/g,''));return isFinite(n)?n:0};
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
+const gbpK=n=>n>=1e6?'£'+(n/1e6).toFixed(2)+'m':n>=1e4?'£'+Math.round(n/1e3)+'k':gbp(n);
+const uid=()=>Math.random().toString(36).slice(2,10);
+function blank(){return{datasets:[],rows:[],partners:{},campaigns:{},rates:{...DEF_RATES},sample:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('sideFoot').textContent='Saved in this browser.'}catch(e){$('sideFoot').textContent='Too much data to save in this browser; it stays while this page is open.'}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.rows))return{...blank(),...j,rates:{...DEF_RATES,...(j.rates||{})}}}catch(e){}return null}
+
+// ---------- dates ----------
+function normDate(v){v=String(v||'').trim();if(!v)return'';let m;
+  if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  if(m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/)){const y=m[3].length===2?'20'+m[3]:m[3];return`${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
+  const d=new Date(v);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const mlab=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'short',year:'2-digit'})};
+const dlab=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+
+// ---------- CSV ----------
+function parseCSV(t){t=t.replace(/^﻿/,'');const d=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':(t.split('\n')[0].includes('\t')&&!t.split('\n')[0].includes(',')?'\t':',');
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(x=>x.trim()!==''))rows.push(row);
+  const head=(rows.shift()||[]).map(h=>h.trim());return{head,rows:rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]??''])))}}
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+
+// ---------- value ----------
+function value(r){const R=S.rates;switch(r.ch){
+  case'social':return r.imp/1000*R.socialCPM+r.eng*R.socialCPE;
+  case'edm':return r.opens*R.edmOpen+r.clicks*R.edmClick;
+  case'display':return r.imp/1000*R.displayCPM+r.clicks*R.displayCPC;
+  case'asset':return r.mv}return 0}
+const reach=r=>r.ch==='edm'?r.opens:r.imp;
+const actions=r=>r.ch==='social'?r.eng:r.clicks;
+
+// ---------- partners / missed tags ----------
+function canonPartner(raw){const t=String(raw||'').trim();if(!t)return'';const low=t.toLowerCase();
+  for(const p of Object.keys(S.partners))if(p.toLowerCase()===low)return p;return t}
+const COMMON=new Set(['corner','peak','north','south','east','west','city','town','united','club','park','energy','bank','motors','coffee','sports','the','royal','national','global','first','best','gold','star','blue','red','green','home','super','total','prime','power']);
+function ensurePartner(p){if(p&&!S.partners[p]){const first=p.split(/\s+/)[0],kw=[p,'@'+p.replace(/\s+/g,'').toLowerCase()];if(first!==p&&first.length>3&&!COMMON.has(first.toLowerCase()))kw.splice(1,0,first);S.partners[p]={keywords:kw}}}
+function kwFor(p){return(S.partners[p]?.keywords||[p]).filter(k=>k&&k.trim().length>2)}
+function suggestions(){const out=[];for(const r of S.rows){if(r.partner||r.dismiss)continue;const low=(r.copy||'').toLowerCase();
+  for(const p of Object.keys(S.partners)){const hit=kwFor(p).find(k=>low.includes(k.toLowerCase()));if(hit){out.push({r,p,hit});break}}}return out}
+function highlight(text,k){const s=esc(text);if(!k)return s;const i=s.toLowerCase().indexOf(esc(k).toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+esc(k).length)+'</mark>'+s.slice(i+esc(k).length)}
+
+// ---------- sample data ----------
+function sample(){S=blank();S.sample=true;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];for(let i=0;i<20;i++)rnd();
+  const P=['Northway Bank','Brightline Energy','Tideway Airlines','Halden Motors','Corner Roast Coffee'];P.forEach(ensurePartner);
+  S.partners['Northway Bank'].keywords.push('#MatchdayHeroes');S.partners['Brightline Energy'].keywords.push('#GreenGoals');
+  const camps={'Northway Bank':['Matchday Heroes','Kids Kits Fund'],'Brightline Energy':['Green Goals'],'Tideway Airlines':['Away Days'],'Halden Motors':[],'Corner Roast Coffee':[]};
+  const cap={'Northway Bank':['Your #MatchdayHeroes are in, presented by Northway Bank','Player of the month, powered by Northway Bank','Northway Bank Kids Kits Fund: 500 new kits for local clubs','Big win at home. Goal of the game brought to you by @northwaybank'],
+   'Brightline Energy':['#GreenGoals: every goal plants 10 trees with Brightline Energy','Brightline Energy eco matchday: thanks for bringing reusable cups','Training under the lights, powered by Brightline'],
+   'Tideway Airlines':['Away day ready. Fly with Tideway Airlines','Behind the scenes on the team flight with Tideway','Win flights for two with Tideway Airlines'],
+   'Halden Motors':['New wheels for the squad, thanks to Halden Motors','Halden Motors man of the match','Matchday arrivals in the Halden Motors fleet'],
+   'Corner Roast Coffee':['Half-time brew sorted by Corner Roast Coffee','Morning training fuelled by Corner Roast','Corner Roast matchday blend is back']};
+  const plain=['Full-time. What a performance at the Bridge.','Team news is in. Here is your starting XI.','Training highlights ahead of Saturday','Tickets on sale now for the cup tie','Happy birthday to our skipper!','Throwback to that last-minute winner','Behind the scenes at the stadium tour','Goal of the month nominees: vote now'];
+  const months=['2026-08','2026-09','2026-10','2026-11'];const plats=['Instagram','TikTok','X','Facebook'];
+  const add=(ch,o)=>S.rows.push({id:uid(),ch,date:'',copy:'',partner:'',campaign:'',imp:0,eng:0,views:0,opens:0,clicks:0,sends:0,mv:0,platform:'',url:'',...o});
+  for(let i=0;i<190;i++){const m=pick(months),d=m+'-'+String(1+Math.floor(rnd()*28)).padStart(2,'0'),pl=pick(plats);const isP=rnd()<.62;let p='',copy=pick(plain),camp='';
+    if(isP){p=pick(P);copy=pick(cap[p]);const cs=camps[p];if(cs.length&&rnd()<.8){camp=copy.includes('Kids Kits')?'Kids Kits Fund':cs[0]}}
+    const base={Instagram:110000,TikTok:180000,X:45000,Facebook:70000}[pl]*(0.5+rnd()*1.4)*(isP?1.1:1);const imp=Math.round(base),eng=Math.round(imp*(0.025+rnd()*0.05));
+    const missed=isP&&rnd()<.07;add('social',{date:d,copy,partner:missed?'':p,campaign:missed?'':camp,imp,eng,views:pl==='TikTok'?Math.round(imp*.6):0,platform:pl})}
+  for(let i=0;i<24;i++){const m=pick(months),d=m+'-'+String(1+Math.floor(rnd()*28)).padStart(2,'0');const isP=rnd()<.6,p=isP?pick(P):'';const sends=Math.round(42000+rnd()*8000),opens=Math.round(sends*(0.32+rnd()*.12)),clicks=Math.round(opens*(0.05+rnd()*.06));
+    add('edm',{date:d,copy:p?`Members' newsletter: offer from ${p}`:pick(['Match preview newsletter','Season ticket renewal reminder','Club shop: new away kit']),partner:p,campaign:p&&camps[p][0]&&rnd()<.6?camps[p][0]:'',sends,opens,clicks})}
+  for(let i=0;i<36;i++){const m=pick(months),p=pick(P);const imp=Math.round(60000+rnd()*140000);add('display',{date:m+'-01',copy:pick(['Homepage leaderboard','Match centre MPU','News article skyscraper','App banner'])+` · ${m}`,partner:p,campaign:camps[p][0]&&rnd()<.5?camps[p][0]:'',imp,clicks:Math.round(imp*(0.002+rnd()*.004))})}
+  const matches=['2026-08-15','2026-08-29','2026-09-12','2026-09-26','2026-10-10','2026-10-24','2026-11-07','2026-11-21'];
+  const assets={'Northway Bank':['Front of shirt',9500],'Brightline Energy':['Sleeve',3200],'Tideway Airlines':['LED perimeter',1600],'Halden Motors':['LED perimeter',1200],'Corner Roast Coffee':['Concourse signage',400]};
+  for(const d of matches)for(const p of P){const[a,v]=assets[p];add('asset',{date:d,copy:`${a} · home match ${dlab(d)}`,partner:p,mv:Math.round(v*(0.7+rnd()*.7)),imp:Math.round(v*55*(0.8+rnd()*.4))})}
+  for(const p of P)for(const c of camps[p])S.campaigns[c]={partner:p};
+  for(const ch of Object.keys(CH)){const id=uid();S.rows.forEach(r=>{if(r.ch===ch)r.ds=id});S.datasets.push({id,ch,name:'Sample '+CH[ch].name.toLowerCase(),rows:S.rows.filter(r=>r.ch===ch).length})}
+  ui.partner='Northway Bank';}
+
+// ---------- views ----------
+function nav(){const parts=Object.keys(S.partners);
+  $('partnerNav').innerHTML=parts.map(p=>{const v=S.rows.filter(r=>r.partner===p).reduce((a,r)=>a+value(r),0);return`<button class="nav" data-dp="${esc(p)}" ${view==='dash'&&p===ui.partner?'aria-current="page"':''}><span class="n">${esc(p.slice(0,1).toUpperCase())}</span><span class="lab">${esc(p)}</span><span class="v num">${gbpK(v)}</span></button>`}).join('')||'<p class="note" style="padding:0 12px">No partners yet.</p>';
+  for(const b of document.querySelectorAll('.nav[data-go]'))b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  const n=suggestions().length;$('missLink').hidden=!n;$('missLink').textContent=`${n} possible missed tag${n>1?'s':''} · review`}
+function sampleNote(){return S.sample?'<p class="note" style="margin:6px 0 0">Sample data: a fictional club and partners. Upload your own exports to replace it.</p>':''}
+
+function vUpload(){const ch=CH[ui.ch],pend=ui.pending;
+  return`<div class="hero"><div><h1>Bring in your data</h1><p class="note" style="margin:8px 0 0;max-width:60ch">Add a raw export for each channel: one row per post, email, placement or asset, with a column naming the partner. The studio picks out each partner's rows for their report.</p>${sampleNote()}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="sec" data-act="sample">Load sample data</button></div></div>
+  <section class="card"><h2>1. Which channel is this file?</h2><div class="chgrid" style="margin-top:14px">${Object.entries(CH).map(([k,c])=>`<button class="chopt" style="--c:${c.c}" data-ch="${k}" aria-pressed="${k===ui.ch}"><span class="dot"></span>${c.name}</button>`).join('')}</div>
+  <h2 style="margin-top:24px">2. Add the file</h2><p class="note">CSV from your social, email, web or valuation tool. Needed columns: ${ch.fields.filter(f=>f[2]).map(f=>f[1].toLowerCase()).join(', ')}.</p>
+  <label class="drop" id="drop" for="file" style="display:block;cursor:pointer;margin-top:10px"><b style="font-size:16px;color:var(--ink)">Drop a CSV here or click to choose</b><br><span class="note">Stays in your browser; nothing is uploaded anywhere.</span></label><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  ${pend?`<h2 style="margin-top:24px">3. Match the columns</h2><p class="note">${esc(pend.name)}: ${pend.rows.length} rows found. Check each field points at the right column.</p>
+  <div class="map" style="margin-top:12px">${ch.fields.map(([k,l,req])=>`<div><label for="m_${k}">${l}${req?'':' (optional)'}</label><select id="m_${k}" data-map="${k}"><option value="">Not in this file</option>${pend.head.map(h=>`<option ${pend.map[k]===h?'selected':''}>${esc(h)}</option>`).join('')}</select></div>`).join('')}</div>
+  ${(()=>{const d=dupCheck(pend,ui.ch);return`<div class="card" style="margin-top:16px;background:var(--soft);box-shadow:none;padding:14px 16px"><b class="num">${d.fresh.toLocaleString('en-GB')} new</b> · <span class="num">${d.dup.toLocaleString('en-GB')} already in your data</span>${d.inFile?` · <span class="num">${d.inFile} repeated inside the file</span>`:''}<p class="note" style="margin:6px 0 0">Matched on ${pend.map.pid?'post ID':pend.map.url?'post link':'date, platform and copy'}. Map a post ID or link column if your export has one: it is the most reliable match.</p><label style="display:flex;gap:10px;align-items:center;margin:10px 0 0;color:var(--ink);font-size:14px;font-weight:500"><input type="checkbox" id="refreshChk" ${ui.refresh!==false?'checked':''} style="width:20px;min-height:20px"> Update figures for rows already in (best for year-to-date exports). Your tags and campaigns are kept.</label></div>`})()}
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button data-act="import">${(()=>{const d=dupCheck(pend,ui.ch);return d.fresh?`Add ${d.fresh.toLocaleString('en-GB')} new rows`:'Update existing rows'})()}</button><button class="sec" data-act="cancelImport">Cancel</button></div>`:''}
+  ${ui.msg?`<p class="msg">${esc(ui.msg)}</p>`:''}</section>
+  <section class="card"><h2>In your workspace</h2>${S.datasets.length?S.datasets.map(d=>`<div class="ds"><span><span class="chip" style="--c:${CH[d.ch].c}"><span class="dot"></span>${CH[d.ch].name}</span> <b>${esc(d.name)}</b> <span class="note num">· ${d.rows} rows</span></span><button class="sec tiny" data-act="rmds" data-id="${d.id}">Remove</button></div>`).join('')+``:'<p class="empty">Nothing yet. Add a file above, or load the sample data to explore.</p>'}</section>`}
+
+function vReview(){const sug=suggestions();const parts=Object.keys(S.partners);
+  const tagged=S.rows.filter(r=>r.partner).length;
+  const rf=ui.rf||'untagged',q=(ui.q||'').toLowerCase();
+  const pool=S.rows.filter(r=>rf==='untagged'?!r.partner:rf==='all'?true:r.partner===rf).filter(r=>!q||(r.copy||'').toLowerCase().includes(q)).sort((a,b)=>a.date<b.date?1:-1);
+  const lim=ui.lim||40,shown=pool.slice(0,lim);
+  const popts=sel=>`<option value="">Untagged</option>${parts.map(p=>`<option ${p===sel?'selected':''}>${esc(p)}</option>`).join('')}`;
+  return`<div class="hero"><div><h1>Review partner tags</h1><p class="note" style="margin:8px 0 0">${tagged.toLocaleString('en-GB')} of ${S.rows.length.toLocaleString('en-GB')} rows are tagged to a partner. Check likely missed tags, label rows by hand, and manage the partners you track.</p>${sampleNote()}</div></div>
+  ${ui.msg?`<p class="msg">${esc(ui.msg)}</p>`:''}
+  <section class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>${sug.length?`${sug.length} possible missed tag${sug.length>1?'s':''}`:'No missed tags found'}</h2>${sug.length>1?`<button class="tiny" data-act="acceptAll">Tag all ${sug.length} as suggested</button>`:''}</div>
+  <p class="note" style="margin:4px 0 0">Untagged rows whose copy contains a partner keyword.</p>
+  ${sug.length?sug.map(({r,p,hit})=>`<div class="post"><span class="chip" style="--c:${CH[r.ch].c}"><span class="dot"></span>${esc(r.platform||CH[r.ch].name)}</span><div><b>${dlab(r.date)}</b> · suggested: <b>${esc(p)}</b><p style="-webkit-line-clamp:3">${highlight(r.copy,hit)}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="tiny" data-act="accept" data-id="${r.id}" data-p="${esc(p)}">Tag</button><button class="sec tiny" data-act="dismiss" data-id="${r.id}">Not a partner post</button></div></div>`).join(''):'<p class="empty">Every row that mentions a partner is tagged. Add keywords below to widen the search.</p>'}</section>
+
+  <section class="card" id="manual"><h2>Label rows by hand</h2><p class="note" style="margin:4px 0 12px">Change the partner on any row, or tick several and label them together.</p>
+  <form class="toolbar" id="rowFilter"><div><label for="rfSel">Show</label><select id="rfSel"><option value="untagged" ${rf==='untagged'?'selected':''}>Untagged rows</option><option value="all" ${rf==='all'?'selected':''}>All rows</option>${parts.map(p=>`<option value="${esc(p)}" ${p===rf?'selected':''}>Tagged: ${esc(p)}</option>`).join('')}</select></div>
+  <div><label for="rq">Search the copy</label><input id="rq" value="${esc(ui.q||'')}" placeholder="e.g. giveaway"></div><button class="sec" type="submit">Search</button></form>
+  <div class="toolbar" style="margin-top:12px"><div><label for="bulkP">Label ticked rows as</label><select id="bulkP">${popts('')}</select></div><button data-act="bulkLabel">Label ${ui.rsel.size} ticked</button></div>
+  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th><input type="checkbox" id="rsAll" aria-label="Tick all shown" style="width:20px;min-height:20px"></th><th>Date</th><th>Channel</th><th>Content</th><th>Partner</th></tr></thead><tbody>
+  ${shown.map(r=>`<tr><td><input type="checkbox" data-rs="${r.id}" ${ui.rsel.has(r.id)?'checked':''} aria-label="Tick row" style="width:20px;min-height:20px"></td><td class="num">${dlab(r.date)}</td><td><span class="chip" style="--c:${CH[r.ch].c}"><span class="dot"></span>${esc(r.platform||CH[r.ch].name)}</span></td><td>${esc(r.copy)}</td><td style="min-width:180px"><select data-rowp="${r.id}" aria-label="Partner for this row">${popts(r.partner)}</select></td></tr>`).join('')||`<tr><td colspan="5" class="note">${rf==='untagged'?'No untagged rows':'No rows'}${q?' match that search':''}.</td></tr>`}</tbody></table></div>
+  <p class="note">Showing ${shown.length} of ${pool.length} rows${pool.length>shown.length?` <button class="sec tiny" data-act="more">Show more</button>`:''}</p></section>
+
+  <section class="card" id="partnersCard"><h2>Partners tracked</h2><p class="note" style="margin:4px 0 12px">Add a partner by hand, rename one (renaming to an existing name merges them), or remove one. Keywords drive the missed-tag search.</p>
+  <form class="toolbar" id="addP"><div><label for="apName">New partner name</label><input id="apName" placeholder="e.g. Acme Builders" required></div><div><label for="apKw">Keywords (optional, comma-separated)</label><input id="apKw" placeholder="Acme, @acmebuilders, #BuiltForThis"></div><button type="submit">Add partner</button></form>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Partner</th><th class="r">Rows</th><th>Keywords searched</th><th></th></tr></thead><tbody>${parts.map(p=>`<tr><td style="min-width:200px"><input data-ren="${esc(p)}" value="${esc(p)}" aria-label="Partner name"></td><td class="r num">${S.rows.filter(r=>r.partner===p).length}</td><td style="min-width:240px"><input data-kwr="${esc(p)}" value="${esc(kwFor(p).join(', '))}" aria-label="Keywords for ${esc(p)}"></td><td style="white-space:nowrap"><button class="tiny" data-act="saveP" data-p="${esc(p)}">Save</button> <button class="sec tiny" data-act="rmP" data-p="${esc(p)}">${ui.rmP===p?'Confirm remove':'Remove'}</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">No partners yet. Add one above or upload a file with a partner column.</td></tr>'}</tbody></table></div>
+  </section>`}
+
+function vCampaigns(){const parts=Object.keys(S.partners);if(!ui.filterP)ui.filterP=ui.partner||parts[0]||'';
+  const rows=S.rows.filter(r=>r.partner===ui.filterP).sort((a,b)=>a.date<b.date?1:-1);const camps=Object.entries(S.campaigns).filter(([,v])=>v.partner===ui.filterP).map(([k])=>k);
+  return`<div class="hero"><div><h1>Group content into campaigns</h1><p class="note" style="margin:8px 0 0">Optional. Tick rows and assign them to a campaign, or tag every row containing a word or hashtag in one go.</p>${sampleNote()}</div></div>
+  <div class="pills" role="group" aria-label="Partner">${parts.map(p=>`<button class="pill" data-fp="${esc(p)}" aria-pressed="${p===ui.filterP}">${esc(p)}</button>`).join('')}</div>
+  <section class="card"><div class="toolbar"><div><label for="campSel">Campaign</label><select id="campSel"><option value="">Choose…</option>${camps.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="__new">+ New campaign</option><option value="__none">Remove from campaign</option></select></div><div id="newWrap" hidden><label for="campNew">New campaign name</label><input id="campNew" placeholder="e.g. Christmas giveaway"></div>
+  <button data-act="assign">Apply to ${ui.sel.size} ticked</button></div>
+  <div class="toolbar" style="margin-top:12px"><div><label for="kwIn">Or tag rows containing</label><input id="kwIn" placeholder="e.g. #GreenGoals"></div><button class="sec" data-act="assignKw">Tag matching rows</button></div>${ui.msg?`<p class="msg">${esc(ui.msg)}</p>`:''}</section>
+  <section class="card"><div class="scroll"><table class="stack"><thead><tr><th><input type="checkbox" id="selAll" aria-label="Tick all" style="width:20px;min-height:20px"></th><th>Date</th><th>Channel</th><th>Content</th><th>Campaign</th><th class="r">Value</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><input type="checkbox" data-sel="${r.id}" ${ui.sel.has(r.id)?'checked':''} aria-label="Tick row" style="width:20px;min-height:20px"></td><td class="num">${dlab(r.date)}</td><td><span class="chip" style="--c:${CH[r.ch].c}"><span class="dot"></span>${esc(r.platform||CH[r.ch].name)}</span></td><td>${esc(r.copy)}</td><td>${r.campaign?`<b>${esc(r.campaign)}</b>`:'<span class="note">None</span>'}</td><td class="r num">${gbp(value(r))}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No rows for this partner.</td></tr>'}</tbody></table></div>
+  </section>`}
+
+function agg(rows){const a={value:0,reach:0,dreach:0,act:0,n:rows.length,ch:{}};for(const r of rows){const v=value(r);a.value+=v;a.reach+=reach(r);if(r.ch!=='asset')a.dreach+=reach(r);a.act+=actions(r);const c=a.ch[r.ch]||(a.ch[r.ch]={value:0,n:0});c.value+=v;c.n++}return a}
+function vDash(){const parts=Object.keys(S.partners);if(!parts.length)return`<div class="card empty"><h2>No partner data yet</h2><p>Add a data export, or load the sample data, to see a partner dashboard.</p><button data-act="wiz">+ Add data</button></div>`;
+  if(!parts.includes(ui.partner))ui.partner=parts[0];const rows=S.rows.filter(r=>r.partner===ui.partner);
+  const camps=[...new Set(rows.map(r=>r.campaign).filter(Boolean))];if(ui.camp&&!camps.includes(ui.camp))ui.camp='';
+  const scope=ui.mode==='campaign'&&ui.camp?rows.filter(r=>r.campaign===ui.camp):rows;const A=agg(scope);
+  const dates=scope.map(r=>r.date).filter(Boolean).sort();const range=dates.length?`${dlab(dates[0])} to ${dlab(dates[dates.length-1])}`:'';
+  const kpis=`<div class="kpis"><div class="kpi big"><span class="note">Partner value</span><b class="num">${gbpK(A.value)}</b></div><div class="kpi"><span class="note">Impressions & opens</span><b class="num">${kfmt(A.reach)}</b></div><div class="kpi"><span class="note">Engagements & clicks</span><b class="num">${kfmt(A.act)}</b></div><div class="kpi"><span class="note">Engagement rate (digital)</span><b class="num">${A.dreach?(A.act/A.dreach*100).toFixed(1):'0.0'}%</b></div><div class="kpi"><span class="note">Content items</span><b class="num">${A.n}</b></div></div>`;
+  const MET={value:['Value',value,v=>gbp(v)],reach:['Impressions',reach,v=>kfmt(v)],act:['Engagements',actions,v=>kfmt(v)],rate:['Engagement rate',null,v=>v.toFixed(1)+'%']};const mk=ui.metric||'value',M=MET[mk];
+  const chStat=k=>{const rs=scope.filter(r=>r.ch===k);if(mk==='rate'){const re=rs.reduce((a,r)=>a+reach(r),0);return k==='asset'||!re?null:rs.reduce((a,r)=>a+actions(r),0)/re*100}return rs.reduce((a,r)=>a+M[1](r),0)};
+  const chList=Object.keys(CH).filter(k=>A.ch[k]).map(k=>[k,chStat(k)]).filter(x=>x[1]!==null&&x[1]>0).sort((a,b)=>b[1]-a[1]);const chMax=Math.max(...chList.map(x=>x[1]),1),chTot=chList.reduce((a,x)=>a+x[1],0);
+  const metSeg=`<div class="seg" role="group" aria-label="Metric">${Object.entries(MET).map(([k,m])=>`<button data-metric="${k}" aria-pressed="${k===mk}">${m[0]}</button>`).join('')}</div>`;
+  const chBars=`<section class="card"><h3>${M[0]} by channel</h3><div class="hb">${chList.map(([k,v])=>`<div><div class="l"><span>${CH[k].name} <span class="note">· ${A.ch[k].n} items</span></span><span class="num">${M[2](v)}${mk!=='rate'&&chTot?` <span class="note">${Math.round(v/chTot*100)}%</span>`:''}</span></div><div class="t"><i style="width:${(v/(mk==='rate'?chMax:chTot)*100).toFixed(1)}%;background:${CH[k].c}"></i></div></div>`).join('')||'<p class="note">No data for this metric.</p>'}</div>${mk==='rate'?'<p class="note" style="margin:12px 0 0">Engagements and clicks as a share of impressions and opens. Apparel and signage have no engagement data.</p>':''}</section>`;
+  const rowStat=r=>mk==='rate'?(reach(r)>=5000?actions(r)/reach(r)*100:-1):M[1](r);
+  const top=scope.filter(r=>r.ch!=='asset').map(r=>[r,rowStat(r)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const topC=`<section class="card"><h3>Top digital content by ${M[0].toLowerCase()}</h3>${top.length?'':'<p class="note">No digital content in this view.</p>'}${top.map(([r,v],i)=>`<div class="post"><b style="font-size:18px;color:var(--mute)">${i+1}</b><div><span class="chip" style="--c:${CH[r.ch].c}"><span class="dot"></span>${esc(r.platform||CH[r.ch].name)}</span> <span class="note">${dlab(r.date)}${r.campaign?' · '+esc(r.campaign):''}</span><p>${esc(r.copy)}</p></div><span style="text-align:right"><b class="num">${M[2](v)}</b>${mk!=='value'?`<br><span class="note num">${gbp(value(r))}</span>`:''}</span></div>`).join('')}${mk==='rate'?'<p class="note" style="margin:10px 0 0">Posts with at least 5,000 impressions or opens.</p>':''}</section>`;
+  let body;
+  if(ui.mode==='campaign'&&!ui.camp){const groups=[...camps.map(c=>[c,rows.filter(r=>r.campaign===c)]),['No campaign',rows.filter(r=>!r.campaign)]].filter(g=>g[1].length);const cols=['#e23d6d','#3a5cf5','#f29a0c','#13a37f','#8a4fff','#0ea5b7'];
+    body=`<div class="g2">${groups.map(([c,rs],i)=>{const g=agg(rs);return`<section class="card camp" style="--c:${c==='No campaign'?'#c9c2bf':cols[i%cols.length]}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3>${esc(c)}</h3>${c!=='No campaign'?`<button class="sec tiny" data-camp="${esc(c)}">Open</button>`:''}</div>
+     <div style="font-size:30px;font-weight:800;margin:8px 0 2px" class="num">${gbpK(g.value)}</div><p class="note" style="margin:0">${Math.round(g.value/A.value*100)}% of partner value · ${g.n} items · ${kfmt(g.reach)} impressions · ${g.dreach?(g.act/g.dreach*100).toFixed(1):'0.0'}% engagement</p>
+     <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:12px;background:var(--soft)">${Object.entries(CH).filter(([k])=>g.ch[k]).map(([k,ch])=>`<i title="${ch.name}" style="width:${(g.ch[k].value/g.value*100).toFixed(1)}%;background:${ch.c}"></i>`).join('')}</div></section>`}).join('')}</div>
+     <div class="legend">${Object.values(CH).map(c=>`<span><span class="chip" style="--c:${c.c};background:none;padding:0"><span class="dot"></span>${c.name}</span></span>`).join('')}</div>`}
+  else body=`${kpis}<section class="card"><h3>Value by month</h3><div class="fig" id="monthFig"><svg></svg><div class="tip"></div></div><div class="legend">${Object.entries(CH).filter(([k])=>A.ch[k]).map(([,c])=>`<span class="chip" style="--c:${c.c};background:none;padding:0"><span class="dot"></span>${c.name}</span>`).join('')}</div></section><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h2>Channels and content</h2>${metSeg}</div><div class="g2">${chBars}${topC}</div>`;
+  return`<div class="hero"><div><p class="note" style="margin:0 0 6px">Partner report${range?' · '+range:''}</p><h1>${esc(ui.partner)}${ui.mode==='campaign'&&ui.camp?`<span style="color:var(--pri)"> · ${esc(ui.camp)}</span>`:''}</h1>${sampleNote()}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="sec" data-act="copySum">Copy summary</button><button class="sec" data-act="copyCsv">Copy rows as CSV</button></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><div class="seg" role="group" aria-label="View"><button data-mode="total" aria-pressed="${ui.mode==='total'}">Total partner value</button><button data-mode="campaign" aria-pressed="${ui.mode==='campaign'}">By campaign</button></div></div>
+  ${ui.mode==='campaign'&&ui.camp?`<div><button class="sec tiny" data-camp="">← All campaigns</button></div>`:''}${ui.mode==='campaign'&&!camps.length?'<div class="card empty">No campaigns for this partner yet. Group content on the Campaigns step.</div>':''}
+  ${ui.msg?`<p class="msg">${esc(ui.msg)}</p>`:''}${body}<p class="note">Value uses your rates in Settings: social £${S.rates.socialCPM} per 1,000 impressions + £${S.rates.socialCPE.toFixed(2)} per engagement; email £${S.rates.edmOpen.toFixed(2)} per open + £${S.rates.edmClick.toFixed(2)} per click; display £${S.rates.displayCPM} CPM + £${S.rates.displayCPC.toFixed(2)} per click; apparel and signage use the media value in your file.</p>`}
+
+function vSettings(){const R=S.rates,f=(k,l)=>`<div><label for="r_${k}">${l}</label><input id="r_${k}" data-rate="${k}" type="number" step="0.01" min="0" value="${R[k]}"></div>`;
+  return`<div class="hero"><div><h1>Settings</h1><p class="note" style="margin:8px 0 0">How value is worked out, and what the missed-tag search looks for.</p></div></div>
+  <section class="card"><h2>Valuation rates (£)</h2><div class="map" style="margin-top:12px">${f('socialCPM','Social: per 1,000 impressions')}${f('socialCPE','Social: per engagement')}${f('edmOpen','Email: per open')}${f('edmClick','Email: per click')}${f('displayCPM','Display: per 1,000 impressions')}${f('displayCPC','Display: per click')}</div><div style="margin-top:14px"><button data-act="saveRates">Save rates</button> <button class="sec" data-act="resetRates">Reset defaults</button></div></section>
+  <section class="card"><h2>Partner keywords</h2><p class="note">Comma-separated words, handles and hashtags. Untagged rows containing any of them are flagged on Review.</p>
+  ${Object.keys(S.partners).map(p=>`<div style="margin-top:12px"><label for="kw_${esc(p)}">${esc(p)}</label><input id="kw_${esc(p)}" data-kw="${esc(p)}" value="${esc(S.partners[p].keywords.join(', '))}"></div>`).join('')||'<p class="note">Partners appear here once data is added.</p>'}
+  ${Object.keys(S.partners).length?'<div style="margin-top:14px"><button data-act="saveKw">Save keywords</button></div>':''}${ui.msg?`<p class="msg">${esc(ui.msg)}</p>`:''}</section>
+  <section class="card"><h2>Data</h2><p class="note">Everything stays in this browser. Clearing removes all files, tags and campaigns.</p><button class="sec" data-act="clear">${ui.confirm?'Confirm: clear everything':'Clear all data'}</button></section>`}
+
+const STEPS=[['upload','Upload data',()=>vUpload()],['review','Review tags',()=>vReview()],['campaigns','Campaigns',()=>vCampaigns()]];
+function render(){nav();$('main').innerHTML=view==='settings'?vSettings():vDash();
+  if(view==='dash'&&$('monthFig')){const fig=$('monthFig');const ro=new ResizeObserver(()=>drawMonths(fig));ro.observe(fig)}
+  const ov=$('ov');if(ui.wiz){const i=STEPS.findIndex(s=>s[0]===ui.wiz);const top=$('pbody')?.scrollTop||0,same=ov.dataset.step===ui.wiz;
+    ov.innerHTML=`<div class="panel"><div class="phead"><h2 id="ovTitle">Add data</h2><nav class="steps" aria-label="Steps">${STEPS.map(([k,l],j)=>`<button class="step" data-step="${k}" ${k===ui.wiz?'aria-current="step"':''}><i>${j+1}</i>${l}${k==='review'&&suggestions().length?` <span class="badge" style="background:var(--warn);color:#fff;border-radius:99px;padding:0 7px;font-size:12px">${suggestions().length}</span>`:''}</button>`).join('')}</nav></div>
+    <div class="pbody" id="pbody">${STEPS[i][2]()}</div>
+    <div class="pfoot"><button class="sec" data-act="wizCancel">Cancel</button><span style="display:flex;gap:10px;flex-wrap:wrap">${i>0?`<button class="sec" data-step="${STEPS[i-1][0]}">← Back</button>`:''}${i<STEPS.length-1?`<button class="sec" data-step="${STEPS[i+1][0]}">Next<span class="nx">: ${STEPS[i+1][1].toLowerCase()}</span> →</button>`:''}<button data-act="wizDone">Update dashboard</button></span></div></div>`;
+    ov.hidden=false;ov.dataset.step=ui.wiz;document.body.style.overflow='hidden';if(same)$('pbody').scrollTop=top;if(ui.wiz==='upload')wireDrop()}
+  else{ov.hidden=true;ov.innerHTML='';ov.dataset.step='';document.body.style.overflow=''}
+  ui.msg=''}
+function drawMonths(fig){const s=fig.querySelector('svg'),tip=fig.querySelector('.tip'),W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  let rows=S.rows.filter(r=>r.partner===ui.partner&&r.date);if(ui.mode==='campaign'&&ui.camp)rows=rows.filter(r=>r.campaign===ui.camp);
+  const M={};for(const r of rows){const k=r.date.slice(0,7);const m=M[k]||(M[k]={});m[r.ch]=(m[r.ch]||0)+value(r)}
+  const keys=Object.keys(M).sort();if(!keys.length){s.innerHTML='';return}const order=Object.keys(CH);
+  const tot=k=>order.reduce((a,c)=>a+(M[k][c]||0),0),max=Math.max(...keys.map(tot))*1.12;
+  const l=52,r=8,t=10,b=28,bw=Math.min(64,(W-l-r)/keys.length*.6),X=i=>l+(W-l-r)*(i+.5)/keys.length,Y=v=>t+(H-t-b)*(1-v/max);
+  const step=max/4,mag=10**Math.floor(Math.log10(step)),nice=Math.ceil(step/mag)*mag,ticks=[];for(let v=0;v<=max;v+=nice)ticks.push(v);
+  let out=ticks.map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ebe6e3"/><text x="${l-8}" y="${Y(v)+4}" font-size="12" fill="#6b6878" text-anchor="end">${gbpK(v)}</text>`).join('');
+  keys.forEach((k,i)=>{let acc=0;order.forEach((c,j)=>{const v=M[k][c]||0;if(!v)return;const y0=Y(acc),y1=Y(acc+v);acc+=v;const top=order.slice(j+1).every(cc=>!(M[k][cc]));
+    out+=`<rect x="${X(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1-(top?0:1.5))}" rx="${top?7:0}" fill="${CH[c].hex}"/>`});
+    out+=`<text x="${X(i)}" y="${H-8}" font-size="12" fill="#6b6878" text-anchor="middle">${mlab(k)}</text><text x="${X(i)}" y="${Y(tot(k))-6}" font-size="12" font-weight="700" fill="#1c1b22" text-anchor="middle">${W<480?'':gbpK(tot(k))}</text><rect class="hit" data-k="${k}" x="${X(i)-(W-l-r)/keys.length/2}" y="${t}" width="${(W-l-r)/keys.length}" height="${H-t-b}" fill="transparent"/>`});
+  s.innerHTML=out;
+  for(const h of s.querySelectorAll('.hit')){h.addEventListener('pointerenter',()=>{const k=h.dataset.k;tip.textContent=`${mlab(k)}: ${gbp(tot(k))} · `+order.filter(c=>M[k][c]).map(c=>`${CH[c].name} ${gbpK(M[k][c])}`).join(', ');tip.style.left=Math.min(Math.max(X(keys.indexOf(k)),120),W-120)+'px';tip.style.top=Y(tot(k))+'px';tip.style.opacity=1});h.addEventListener('pointerleave',()=>tip.style.opacity=0)}}
+
+// ---------- upload wiring ----------
+function wireDrop(){const d=$('drop'),f=$('file');if(!d)return;
+  ['dragenter','dragover'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
+  ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over')}));
+  d.addEventListener('drop',ev=>{const file=ev.dataTransfer.files[0];if(file)readFile(file)});
+  f.addEventListener('change',()=>{if(f.files[0])readFile(f.files[0])})}
+function readFile(file){const rd=new FileReader();rd.onload=()=>{const p=parseCSV(String(rd.result));if(!p.head.length||!p.rows.length){ui.msg="That file didn't contain any rows.";render();return}
+  const map={};for(const[k]of CH[ui.ch].fields){const used=Object.values(map);const h=p.head.find(h=>GUESS[k]?.test(h)&&!used.includes(h));if(h)map[k]=h}
+  ui.pending={name:file.name,head:p.head,rows:p.rows,map};render()};rd.readAsText(file)}
+const normCopy=s=>String(s||'').toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^a-z0-9#@]+/g,' ').trim().slice(0,160);
+const normUrl=s=>String(s||'').toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,'');
+function rowKey(r){if(r.pid)return r.ch+'|id|'+String(r.pid).trim().toLowerCase();if(r.url)return r.ch+'|u|'+normUrl(r.url);
+  return[r.ch,r.date,(r.platform||'').toLowerCase(),normCopy(r.copy),(r.ch==='asset'||r.ch==='display')?(r.partner||'').toLowerCase():''].join('|')}
+function buildRows(p,ch){const g=k=>row=>p.map[k]?row[p.map[k]]:'';return p.rows.map(row=>({ch,pid:String(g('pid')(row)||'').trim(),date:normDate(g('date')(row)),copy:String(g('copy')(row)||''),partnerRaw:String(g('partner')(row)||''),platform:String(g('platform')(row)||''),url:String(g('url')(row)||''),imp:num(g('imp')(row)),eng:num(g('eng')(row)),views:num(g('views')(row)),sends:num(g('sends')(row)),opens:num(g('opens')(row)),clicks:num(g('clicks')(row)),mv:num(g('mv')(row))}))}
+function dupCheck(p,ch){const existing=new Map(S.sample?[]:S.rows.map(r=>[rowKey(r),r]));const seen=new Set();let fresh=0,dup=0,inFile=0;
+  for(const r of buildRows(p,ch)){r.partner=canonPartner(r.partnerRaw);const k=rowKey(r);if(seen.has(k)){inFile++;continue}seen.add(k);existing.has(k)?dup++:fresh++}return{fresh,dup,inFile}}
+const METRICS=['imp','eng','views','sends','opens','clicks','mv'];
+function doImport(){const p=ui.pending,ch=ui.ch;for(const sel of document.querySelectorAll('[data-map]'))p.map[sel.dataset.map]=sel.value;
+  const miss=CH[ch].fields.filter(f=>f[2]&&!p.map[f[0]]).map(f=>f[1]);if(miss.length){ui.msg='Please match: '+miss.join(', ');render();return}
+  if(S.sample){S=blank();ui.partner=''}
+  const refresh=ui.refresh!==false,ds=uid(),existing=new Map(S.rows.map(r=>[rowKey(r),r])),seen=new Set();let n=0,u=0,f=0;
+  for(const r of buildRows(p,ch)){const partner=canonPartner(r.partnerRaw);delete r.partnerRaw;r.partner=partner;const k=rowKey(r);
+    if(seen.has(k)){f++;continue}seen.add(k);const ex=existing.get(k);
+    if(ex){u++;if(refresh){for(const m of METRICS)ex[m]=r[m];if(!ex.partner&&partner){ensurePartner(partner);ex.partner=partner}}continue}
+    ensurePartner(partner);S.rows.push({id:uid(),ds,campaign:'',...r});n++}
+  if(n)S.datasets.push({id:ds,ch,name:p.name,rows:n});ui.pending=null;
+  ui.msg=`${n.toLocaleString('en-GB')} new row${n===1?'':'s'} added from ${p.name}.`+(u?` ${u.toLocaleString('en-GB')} already in your data ${refresh?'had their figures updated':'were skipped'}.`:'')+(f?` ${f} duplicate row${f===1?'':'s'} inside the file ignored.`:'');save();render()}
+
+// ---------- copy helpers ----------
+async function copy(text,ok){try{await navigator.clipboard.writeText(text);ui.msg=ok}catch(e){ui.msg='Copy was blocked in this view. Open the page in its own tab and try again.'}render()}
+function summaryText(){const rows=S.rows.filter(r=>r.partner===ui.partner);const A=agg(rows);const L=[`${ui.partner}: partner performance summary`,'',`Total partner value: ${gbp(A.value)}`,`Impressions & opens: ${Math.round(A.reach).toLocaleString('en-GB')}`,`Engagements & clicks: ${Math.round(A.act).toLocaleString('en-GB')} (${A.dreach?(A.act/A.dreach*100).toFixed(1):0}% of digital impressions & opens)`,`Content items: ${A.n}`,'','By channel:'];
+  for(const[k,c]of Object.entries(CH))if(A.ch[k])L.push(`- ${c.name}: ${gbp(A.ch[k].value)} from ${A.ch[k].n} items`);
+  const camps=[...new Set(rows.map(r=>r.campaign).filter(Boolean))];if(camps.length){L.push('','By campaign:');for(const c of camps){const g=agg(rows.filter(r=>r.campaign===c));L.push(`- ${c}: ${gbp(g.value)}, ${g.n} items, ${kfmt(g.reach)} impressions`)}}
+  return L.join('\n')}
+function csvText(){const rows=S.rows.filter(r=>r.partner===ui.partner);const h=['date','channel','platform','content','partner','campaign','impressions','engagements','opens','clicks','media_value','value_gbp'];
+  return[h.join(','),...rows.map(r=>[r.date,CH[r.ch].name,r.platform,r.copy,r.partner,r.campaign,r.imp,r.eng,r.opens,r.clicks,r.mv,Math.round(value(r))].map(csvCell).join(','))].join('\n')}
+
+// ---------- events ----------
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.step){ui.wiz=b.dataset.step;ui.sel.clear();ui.rsel.clear();ui.rmP='';render();$('pbody').scrollTop=0;return}
+  if(b.dataset.metric){ui.metric=b.dataset.metric;render();return}
+  if(b.dataset.go){view=b.dataset.go;ui.sel.clear();ui.rsel.clear();ui.rmP='';ui.confirm=false;render();window.scrollTo({top:0});return}
+  if(b.dataset.ch){ui.ch=b.dataset.ch;ui.pending=null;render();return}
+  if(b.dataset.fp!==undefined){ui.filterP=b.dataset.fp;ui.sel.clear();render();return}
+  if(b.dataset.dp!==undefined){ui.partner=b.dataset.dp;ui.camp='';view='dash';render();window.scrollTo({top:0});return}
+  if(b.dataset.mode){ui.mode=b.dataset.mode;ui.camp='';render();return}
+  if(b.dataset.camp!==undefined){ui.mode='campaign';ui.camp=b.dataset.camp;render();return}
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='wiz'||a==='wizReview'){ui.snap=JSON.stringify(S);ui.rowsAtOpen=S.rows.length;ui.wiz=a==='wiz'?'upload':'review';ui.pending=null;render();return}
+  if(a==='wizCancel'){if(ui.snap){S=JSON.parse(ui.snap);save()}ui.snap=null;ui.wiz=null;ui.pending=null;render();return}
+  if(a==='wizDone'){const added=S.rows.length-(ui.rowsAtOpen||0);ui.snap=null;ui.wiz=null;ui.pending=null;view='dash';if(!S.partners[ui.partner])ui.partner=Object.keys(S.partners)[0]||'';ui.msg=added>0?`Dashboard updated with ${added.toLocaleString('en-GB')} new rows.`:'Dashboard updated.';save();render();window.scrollTo({top:0});return}
+  if(a==='sample'){sample();save();ui.msg='Sample data loaded: 5 partners across 4 channels.';render()}
+  else if(a==='import')doImport();
+  else if(a==='cancelImport'){ui.pending=null;render()}
+  else if(a==='rmds'){const d=S.datasets.find(x=>x.id===id);if(d){S.datasets=S.datasets.filter(x=>x!==d);S.rows=S.rows.filter(r=>r.ds!==d.id)}save();render()}
+  else if(a==='accept'){const r=S.rows.find(x=>x.id===id);if(r)r.partner=b.dataset.p;save();render()}
+  else if(a==='acceptAll'){for(const{r,p}of suggestions())r.partner=p;save();render()}
+  else if(a==='dismiss'){const r=S.rows.find(x=>x.id===id);if(r)r.dismiss=true;save();render()}
+  else if(a==='assign'||a==='assignKw'){let c=$('campSel').value;if(c==='__new')c=$('campNew').value.trim();if(!c){ui.msg='Choose or name a campaign first.';render();return}
+    const none=c==='__none';if(!none)S.campaigns[c]={partner:ui.filterP};let n=0;
+    if(a==='assign'){for(const r of S.rows)if(ui.sel.has(r.id)){r.campaign=none?'':c;n++}ui.sel.clear()}
+    else{const kw=$('kwIn').value.trim().toLowerCase();if(!kw){ui.msg='Type a word or hashtag to match.';render();return}for(const r of S.rows)if(r.partner===ui.filterP&&(r.copy||'').toLowerCase().includes(kw)){r.campaign=none?'':c;n++}}
+    ui.msg=n?`${n} row${n>1?'s':''} ${none?'removed from campaigns':'added to '+c}.`:'No rows matched.';save();render()}
+  else if(a==='saveRates'){for(const i of document.querySelectorAll('[data-rate]'))S.rates[i.dataset.rate]=Math.max(0,num(i.value));ui.msg='Rates saved.';save();render()}
+  else if(a==='resetRates'){S.rates={...DEF_RATES};ui.msg='Default rates restored.';save();render()}
+  else if(a==='saveKw'){for(const i of document.querySelectorAll('[data-kw]'))S.partners[i.dataset.kw].keywords=i.value.split(',').map(s=>s.trim()).filter(Boolean);ui.msg='Keywords saved.';save();render()}
+  else if(a==='clear'){if(ui.confirm){S=blank();ui.confirm=false;ui.partner='';try{localStorage.removeItem(KEY)}catch(e){}view='dash';render()}else{ui.confirm=true;render()}}
+  else if(a==='more'){ui.lim=(ui.lim||40)+60;render()}
+  else if(a==='bulkLabel'){const p=$('bulkP').value;let n=0;for(const r of S.rows)if(ui.rsel.has(r.id)){r.partner=p;if(!p)r.campaign='';n++}ui.rsel.clear();ui.msg=n?`${n} row${n>1?'s':''} ${p?'labelled '+p:'untagged'}.`:'Tick some rows first.';save();render()}
+  else if(a==='saveP'){const old=b.dataset.p,nn=(document.querySelector(`[data-ren="${CSS.escape(old)}"]`).value||'').trim(),kw=document.querySelector(`[data-kwr="${CSS.escape(old)}"]`).value.split(',').map(x=>x.trim()).filter(Boolean);
+    if(!nn){ui.msg='A partner needs a name.';render();return}
+    if(nn!==old){const target=Object.keys(S.partners).find(p=>p.toLowerCase()===nn.toLowerCase()&&p!==old)||nn;for(const r of S.rows)if(r.partner===old)r.partner=target;for(const c of Object.values(S.campaigns))if(c.partner===old)c.partner=target;
+      const merged=S.partners[target]?[...new Set([...S.partners[target].keywords,...kw])]:kw;delete S.partners[old];S.partners[target]={keywords:merged};if(ui.partner===old)ui.partner=target;if(ui.filterP===old)ui.filterP=target;if(ui.rf===old)ui.rf=target;ui.msg=target===nn&&!merged.length?`Renamed to ${target}.`:`Saved ${target}.`}
+    else{S.partners[old].keywords=kw;ui.msg=`Saved ${old}.`}save();render()}
+  else if(a==='rmP'){const p=b.dataset.p;if(ui.rmP!==p){ui.rmP=p;render();return}ui.rmP='';let n=0;for(const r of S.rows)if(r.partner===p){r.partner='';r.campaign='';n++}for(const[k,c]of Object.entries(S.campaigns))if(c.partner===p)delete S.campaigns[k];delete S.partners[p];if(ui.partner===p)ui.partner='';if(ui.rf===p)ui.rf='untagged';ui.msg=`Removed ${p}; ${n} row${n===1?'':'s'} now untagged.`;save();render()}
+  else if(a==='copySum')copy(summaryText(),'Summary copied. Paste it into an email or report.');
+  else if(a==='copyCsv')copy(csvText(),'Rows copied as CSV. Paste into a spreadsheet.');
+});
+document.addEventListener('change',ev=>{const t=ev.target;
+  if(t.dataset.sel){t.checked?ui.sel.add(t.dataset.sel):ui.sel.delete(t.dataset.sel);const b=document.querySelector('[data-act=assign]');if(b)b.textContent=`Apply to ${ui.sel.size} ticked`}
+  else if(t.id==='selAll'){for(const c of document.querySelectorAll('[data-sel]')){c.checked=t.checked;t.checked?ui.sel.add(c.dataset.sel):ui.sel.delete(c.dataset.sel)}const b=document.querySelector('[data-act=assign]');if(b)b.textContent=`Apply to ${ui.sel.size} ticked`}
+  else if(t.id==='campSel')$('newWrap').hidden=t.value!=='__new';
+  else if(t.dataset.rowp){const r=S.rows.find(x=>x.id===t.dataset.rowp);if(r){r.partner=t.value;if(!t.value)r.campaign='';r.dismiss=false;ui.msg=t.value?`Row labelled ${t.value}.`:'Row untagged.';save();render()}}
+  else if(t.dataset.rs){t.checked?ui.rsel.add(t.dataset.rs):ui.rsel.delete(t.dataset.rs);const b=document.querySelector('[data-act=bulkLabel]');if(b)b.textContent=`Label ${ui.rsel.size} ticked`}
+  else if(t.id==='rsAll'){for(const c of document.querySelectorAll('[data-rs]')){c.checked=t.checked;t.checked?ui.rsel.add(c.dataset.rs):ui.rsel.delete(c.dataset.rs)}const b=document.querySelector('[data-act=bulkLabel]');if(b)b.textContent=`Label ${ui.rsel.size} ticked`}
+  else if(t.dataset.map&&ui.pending){ui.pending.map[t.dataset.map]=t.value;render()}
+  else if(t.id==='refreshChk'){ui.refresh=t.checked}
+  else if(t.id==='rfSel'){ui.rf=t.value;ui.lim=40;ui.rsel.clear();render()}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
+  if(f.id==='rowFilter'){ui.q=$('rq').value.trim();ui.lim=40;render()}
+  else if(f.id==='addP'){const n=$('apName').value.trim();if(!n)return;const ex=Object.keys(S.partners).find(p=>p.toLowerCase()===n.toLowerCase());if(ex){ui.msg=`${ex} is already tracked.`;render();return}
+    ensurePartner(n);const kw=$('apKw').value.split(',').map(x=>x.trim()).filter(Boolean);if(kw.length)S.partners[n].keywords=[...new Set([n,...kw])];S.sample=S.sample&&true;ui.msg=`Added ${n}. Untagged rows mentioning it now show as possible missed tags.`;save();render()}});
+
+// ---------- start ----------
+S=load();if(!S){sample();save()}else ui.partner=Object.keys(S.partners)[0]||'';view='dash';
+render();
+}
+</script>
+</body>
+</html>
